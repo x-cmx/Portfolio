@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Okafor Chiemerie | Frontend Developer</title>
+
+   
+    <style>
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior:smooth; scroll-padding-top: 110px; }
+
+        body {
+            font-family: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        h2 { text-align: center; margin-bottom: 35px; font-size: 1.8rem; }
+        p { margin-bottom: 14px; }
+
+        header, .home, .about, .skills, .projects, .learning, .services, footer {
+            padding: 70px max(16px, calc((100% - 1000px) / 2));
+        }
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 10;
+            padding-top: 14px;
+            padding-bottom: 14px;
+            background: #14142b;
+            color: #fff;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px 20px;
+        }
+
+        nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+
+        nav a {
+            color: #ddd;
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover { color: #a29bfe; }
+
+        .home {
+            min-height: 100vh;
+            padding-top: 140px;
+            background: linear-gradient(135deg, #14142b, #2d2a6e);
+            color: #fff;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            animation: fadeUp 1s ease;
+        }
+
+        .home p:first-child { letter-spacing: 3px; color: #b9b3ff; font-size: 0.9rem; }
+        .home h2 { font-size: clamp(2rem, 6vw, 3.4rem); margin: 10px 0 16px; }
+        .home p { max-width: 650px; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 10px; }
+
+        .btn {
+            padding: 12px 28px;
+            border: 2px solid #6c5ce7;
+            border-radius: 6px;
+            background: #6c5ce7;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn:hover { background: transparent; transform: translateY(-3px); }
+        .btn.outline { background: transparent; border-color: #fff; }
+        .btn.outline:hover { background: #fff; color: #14142b; }
+
+        .about { background: #f6f6fb; }
+        .about p { max-width: 800px; margin-left: auto; margin-right: auto; }
+
+        
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover { transform: translateY(-8px); box-shadow: 0 10px 25px rgba(108, 92, 231, 0.3); }
+        .card .icon { font-size: 2rem; }
+        .card h3 { margin: 8px 0; }
+
+        .skills .card, .learning .card { border: 1px solid #eee; }
+
+    
+        .projects { background: #f6f6fb; }
+
+        .project { color: #fff; text-align: left; }
+        .project:nth-child(1) { background: #6c5ce7; }
+        .project:nth-child(2) { background: #00a082; }
+        .project:nth-child(3) { background: #0984e3; }
+        .project:nth-child(4) { background: #e17055; }
+        .project h3 { text-align: left; }
+
+        .project ul { padding-left: 18px; }
+        .project li { margin-bottom: 8px; }
+        .project { font-size: 0.92rem; padding: 22px 20px; }
+
+        .timeline {
+            max-width: 700px;
+            margin: 0 auto;
+            border-left: 3px solid #d9d5ff;
+            padding-left: 24px;
+        }
+
+        .timeline .card { text-align: left; margin-bottom: 20px; }
+        .timeline ul { padding-left: 18px; }
+        .timeline li { margin-bottom: 8px; }
+        .timeline .card:last-child { margin-bottom: 0; }
+        .timeline .card:hover { transform: translateX(8px); }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 2px 12px;
+            border-radius: 20px;
+            background: #6c5ce7;
+            color: #fff;
+        }
+
+        .learning .card h3 { margin-top: 12px; }
+
+        .project .tag { background: #fff; color: #333; }
+        .project .tag.next { background: rgba(255, 255, 255, 0.3); color: #fff; }
+
+        .tag.next { background: #e8e6ff; color: #6c5ce7; }
+
+
+        .services { background: #f6f6fb; }
+
+        footer { background: #14142b; color: #ddd; text-align: center; padding-top: 60px; padding-bottom: 30px; }
+        footer a { color: #b9b3ff; }
+        footer .btn { display: inline-block; margin: 10px 0 30px; }
+        footer .small { font-size: 0.85rem; margin: 0; }
+
+        @media (max-width: 576px) {
+            .home, .about, .skills, .projects, .learning, .services { padding-top: 50px; padding-bottom: 50px; }
+            .home { padding-top: 130px; }
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <header>
+            OKAFOR CHIEMERIE
+        <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#learning">Learning</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+        </header>
+
+    <div class="home" id="home">
+        <p>FRONTEND DEVELOPER &amp; DIGITAL CREATOR</p>
+        <h2>I build clean modern experiences for the web</h2>
+        <p>I'm Okafor Chiemerie, a frontend developer focused on building responsive, intuitive, and visually engaging websites that bring ideas to life.</p>
+        <div class="buttons">
+            <a class="btn" href="#projects">Explore my work</a>
+            <a class="btn outline" href="#contact">Let's Connect</a>
+        </div>
+    </div>
+
+    <div class="about" id="about">
+        <h2>ABOUT ME</h2>
+        <p>I'm Okafor Chiemerie, a frontend developer passionate about creating thoughtful digital experiences through clean code, modern design, and purposeful interactions.</p>
+        <p>I enjoy turning ideas and designs into responsive, functional websites that look great and work seamlessly across different screen sizes. My focus is on building interfaces that are visually consistent, easy to navigate, and designed with the user in mind.</p>
+        <p>As I continue to grow as a developer, I'm constantly refining my skills, exploring better ways to solve problems, and learning how to build more efficient and maintainable web applications.</p>
+        <p>Beyond writing code, I value creativity, attention to detail, continuous learning, and the process of turning complex ideas into simple, intuitive experiences.</p>
+        <p>My goal is to build digital products that create value, help people, and leave a lasting impression.</p>
+        <p>I'm always open to connecting with fellow developers, creative minds, and people with exciting ideas worth building.</p>
+    </div>
+
+    <div class="skills" id="skills">
+        <h2>SKILLS</h2>
+        <div class="cards">
+            <div class="card">
+                <div class="icon"></div>
+                <h3>Frontend Development</h3>
+                <p>Building responsive, interactive, and accessible interfaces with an emphasis on maintainable code.</p>
+            </div>
+            <div class="card">
+                <div class="icon"></div>
+                <h3>Responsive Design</h3>
+                <p>Creating layouts that adapt smoothly to mobile phones, tablets, laptops, and desktop screens.</p>
+            </div>
+            <div class="card">
+                <div class="icon"></div>
+                <h3>Development Tools</h3>
+                <p>Managing code, tracking changes, and maintaining an organized workflow throughout development.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="projects" id="projects">
+        <h2>FEATURED PROJECTS</h2>
+        <div class="timeline">
+            <div class="card">
+                <h3>Responsive Landing Page</h3>
+                <ul>
+                    <li>Description: Developed a clean, responsive landing page for a business.</li>
+                    <li>Technologies: HTML, CSS, JavaScript</li>
+                    <li>Features: Navigation bar, hero section, call-to-action buttons, and mobile-friendly layout.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>To-Do List App</h3>
+                <ul>
+                    <li>Description: Created a task management application that helps users organize their daily activities.</li>
+                    <li>Technologies: HTML, CSS, JavaScript</li>
+                    <li>Features: Add tasks, delete tasks, mark tasks as completed, and save tasks using local storage.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Weather App</h3>
+                <ul>
+                    <li>Description: Built a weather application that displays current weather information based on a user's chosen city.</li>
+                    <li>Technologies: HTML, CSS, JavaScript, Weather API</li>
+                    <li>Features: Search for cities, display temperature, show weather conditions, and display weather icons.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Calculator App</h3>
+                <ul>
+                    <li>Description: Built a simple calculator that performs basic mathematical operations.</li>
+                    <li>Technologies: HTML, CSS, JavaScript</li>
+                    <li>Features: Addition, subtraction, multiplication, division, clear button, and a responsive interface.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="learning" id="learning">
+        <h2>WHAT I'M LEARNING</h2>
+        <div class="cards">
+            <div class="card project">
+                <span class="tag">In progress</span>
+                <h3>JavaScript</h3>
+                <p>Making pages interactive with events, DOM manipulation, and working with APIs.</p>
+            </div>
+            <div class="card project">
+                <span class="tag">In progress</span>
+                <h3>Bootstrap &amp; Responsive Design</h3>
+                <p>Using components and the grid system to build layouts that work on every screen size.</p>
+            </div>
+            <div class="card project">
+                <span class="tag next">Up next</span>
+                <h3>Git &amp; GitHub</h3>
+                <p>Tracking changes, managing versions, and publishing projects online.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="services" id="services">
+        <h2>SERVICES</h2>
+        <div class="cards">
+            <div class="card">
+                <div class="icon"></div>
+                <h3>Website Development</h3>
+                <p>Clean, modern websites built from scratch for individuals and businesses.</p>
+            </div>
+            <div class="card">
+                <div class="icon"></div>
+                <h3>Responsive Design</h3>
+                <p>Layouts that look great on phones, tablets, laptops, and desktops.</p>
+            </div>
+            <div class="card">
+                <div class="icon"></div>
+                <h3>Landing Pages</h3>
+                <p>Eye-catching pages with clear calls to action that turn visitors into customers.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer" id="contact">
+        <h2>CONTACT ME</h2>
+        <p>Have an idea worth building? Let's talk.</p>
+        <p>Email: <a href="mailto:okaforchiemerieco@gmail.com">okaforchiemerieco@gmail.com</a></p>
+        <a class="btn" href="mailto:okaforchiemerieco@gmail.com">Send Email</a>
+        <p class="small">&copy;2026 All rights reserved</p>
+    </footer>
+
+    </div>
+</body>
+</html>
